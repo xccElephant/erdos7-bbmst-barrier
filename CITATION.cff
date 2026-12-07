@@ -6,8 +6,15 @@ version: 1.0.0
 date-released: "2026-12-07"
 license: MIT
 repository-code: "https://github.com/xccElephant/erdos7-bbmst-barrier"
-url: "https://aixiv.online/abs/2612.02565"
+doi: "10.5281/zenodo.24947810"
+url: "https://doi.org/10.5281/zenodo.24947810"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24947810"
+    description: "Zenodo archival Version DOI (v1.0.0)"
+  - type: doi
+    value: "10.5281/zenodo.24947809"
+    description: "Zenodo Concept DOI (all versions)"
   - type: url
     value: "https://aixiv.online/abs/2612.02565"
     description: "aiXiv preprint (aiXiv:2612.02565)"
