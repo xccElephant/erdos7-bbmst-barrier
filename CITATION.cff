@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you cite this technical note or verification suite, please use the metadata below."
+type: software
+title: "A Structural Barrier in the Prime-by-Prime BBMST Union-Bound Framework for the Erdős–Selfridge Odd Covering Conjecture"
+version: 1.0.0
+date-released: "2026-12-07"
+license: MIT
+repository-code: "https://github.com/xccElephant/erdos7-bbmst-barrier"
+authors:
+  - family-names: Xiang
+    given-names: Chucheng
+    email: xcc2020@mail.ustc.edu.cn
+    orcid: "https://orcid.org/0009-0000-3310-5528"
+abstract: >-
+  Standalone zero-dependency C++17 verification suite and technical note
+  establishing a quantitative and structural negative barrier for the
+  prime-by-prime additive BBMST distortion union-bound framework on the
+  Erdős–Selfridge odd covering conjecture (Erdős Problem #7). Reproduces
+  Dai–Li–Li–Yi (arXiv:2611.15110) and Gokalp (aiXiv:2611.03226), audits all
+  four surviving minimum-modulus branches m in {9, 7, 5, 3}, and constructs
+  realizable non-covering avoid-0 distinct odd-modulus congruence families
+  whose exact BBMST sum over p <= 10^5 strictly exceeds 1 even under
+  adversarially instance-optimal distortion parameters delta_p in [0, 1/2]
+  with zero Lorentz–Tchen relaxation.
+keywords:
+  - "Erdős–Selfridge conjecture"
+  - "Erdős Problem 7"
+  - "covering systems"
+  - "odd covering systems"
+  - "distortion method"
+  - "BBMST"
+  - "union-bound barrier"
+  - "experimental number theory"

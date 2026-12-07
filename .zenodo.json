@@ -1,0 +1,45 @@
+{
+  "title": "A Structural Barrier in the Prime-by-Prime BBMST Union-Bound Framework for the Erdős–Selfridge Odd Covering Conjecture",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-07",
+  "creators": [
+    {
+      "name": "Xiang, Chucheng",
+      "orcid": "0009-0000-3310-5528"
+    }
+  ],
+  "description": "Standalone zero-dependency C++17 verification suite, machine-readable JSON outputs, and 9-page LaTeX/PDF technical note establishing a negative methodological barrier for the prime-by-prime BBMST union-bound framework on the Erdős–Selfridge odd covering conjecture (Erdős Problem #7). Reproduces Dai–Li–Li–Yi (arXiv:2611.15110) to six decimal places and Gokalp's (aiXiv:2611.03226) divisibility frontier, audits all four surviving minimum-modulus branches m in {9, 7, 5, 3} under exact backward-adjoint optimization, directional-convexity joint comparison, and Shearer prefix blocks, and exhibits realizable non-covering avoid-0 distinct odd-modulus congruence families whose exact BBMST prime-by-prime distortion sum strictly exceeds 1 with zero Lorentz–Tchen relaxation even under adversarially instance-optimal delta_p in [0, 1/2].",
+  "keywords": [
+    "Erdős–Selfridge conjecture",
+    "Erdős Problem 7",
+    "covering systems",
+    "odd covering systems",
+    "distortion method",
+    "BBMST",
+    "union-bound barrier",
+    "experimental number theory"
+  ],
+  "subjects": [
+    {
+      "term": "Number Theory (math.NT)",
+      "identifier": "https://arxiv.org/list/math.NT/recent",
+      "scheme": "url"
+    },
+    {
+      "term": "MSC 11B25: Arithmetic progressions",
+      "identifier": "https://zbmath.org/classification/?q=11B25",
+      "scheme": "url"
+    },
+    {
+      "term": "MSC 11A07: Congruences; primitive roots; residue systems",
+      "identifier": "https://zbmath.org/classification/?q=11A07",
+      "scheme": "url"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "version": "1.0.0",
+  "notes": "Negative methodological barrier note (not a proof of Erdős Problem #7). Code, scripts, and manuscript are released under MIT. AI coding and reasoning tools assisted with C++17 implementation, dynamic-programming engineering, and drafting under the direction and review of Chucheng Xiang."
+}

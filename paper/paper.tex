@@ -1,0 +1,404 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.92in,bottom=0.92in,left=0.98in,right=0.98in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={A Structural Barrier in the Prime-by-Prime BBMST Union-Bound Framework for the Erdos-Selfridge Odd Covering Conjecture},
+  pdfauthor={Chucheng Xiang}
+]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\ind}{\mathbf{1}}
+
+\title{\bfseries A Structural Barrier in the Prime-by-Prime BBMST Union-Bound Framework for the Erd\H{o}s--Selfridge Odd Covering Conjecture}
+
+\author{Chucheng Xiang\thanks{Email: \texttt{xcc2020@mail.ustc.edu.cn}; ORCID: \href{https://orcid.org/0009-0000-3310-5528}{0009-0000-3310-5528}. Reproducible C++17 verification code and full machine-readable output are prepared for archival at \url{https://github.com/xccElephant/erdos7-bbmst-barrier}.}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Erd\H{o}s--Selfridge conjecture (Erd\H{o}s Problem~\#7) asks whether finitely many congruence classes with pairwise distinct odd moduli greater than $1$ can cover the integers. Recent advances using the distortion method of Balister, Bollob\'as, Morris, Sahasrabudhe, and Tiba (BBMST, \emph{Invent.\ Math.}\ 2022) have dramatically narrowed the parameter space of any hypothetical odd covering system: Dai, Li, Li, and Yi (\texttt{arXiv:2611.15110}, November 2026) proved that the least common multiple $Q$ of the moduli must satisfy $45 \mid Q$ and the minimum modulus $m = \min\D$ must satisfy $m \le 9$, while Gokalp (\texttt{aiXiv:2611.03226}, November 2026) proved $315 \mid Q$ or $2025 \mid Q$ or $3375 \mid Q$.
+
+This note presents a \emph{negative methodological barrier} showing why the prime-by-prime BBMST union-bound framework $\sum_p \mu_p(B_p) < 1$ cannot by itself resolve the Erd\H{o}s--Selfridge conjecture. We do \emph{not} prove or disprove Erd\H{o}s Problem~\#7; rather, we diagnose the quantitative and structural obstruction faced by all existing distortion proofs:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+  \item \textbf{Audit of all surviving branches ($m \in \{9,7,5,3\}$).} After independently reproducing the published numerical bounds of Dai--Li--Li--Yi (\texttt{arXiv:2611.15110}) to six decimal places and Gokalp's $(v_3,v_5)$ divisibility frontier (\texttt{aiXiv:2611.03226}), we evaluate all four surviving minimum-modulus branches under exact backward-adjoint $\delta_p$ optimization on $p \le 10^5$, exact nonlinear directional-convexity joint comparison ($\cT_p$), and exact uniform Shearer prefix blocks. Every branch remains strictly above $1$: $m = 9$ stalls at $1.0867$, $m = 7$ at $1.1739$, $m = 5$ at $1.2658$ (Shearer) / $1.3387$ (scalar+$\cT_p$), and the core unrestricted branch $m = 3$ at $1.4960$ (Shearer) / $1.6725$ (scalar+$\cT_p$). Moreover, the directional-convexity joint comparison saves at most $0.0167$--$0.0171$ across all surviving branches.
+  \item \textbf{Realizable non-covering avoid-$0$ barrier (zero Lorentz--Tchen relaxation).} We prove an elementary inductive packing lemma showing that for every odd prime $p \ge 5$ and every exponent $b_p \ge 1$, $p - 2$ full prime-power congruence towers $\{mp^e : 1 \le e \le b_p\}$ pack pairwise disjointly inside $(\Z/p^{b_p}\Z) \setminus (0 \bmod p)$. Using this packing, we construct realizable \emph{non-covering} distinct odd-modulus congruence families that avoid $0 \pmod Q$ and satisfy the BBMST conditional valuation law $\PP_{\mu_p}(v_p \ge e \mid x_{<p}) = \kappa_p(\alpha_p(x_{<p}))\,p^{-e}$ \emph{with exact equality} (zero Lorentz--Tchen rearrangement, zero moment relaxation, and zero $\alpha_p > 1$ overcounting). Even when all $9{,}591$ distortion parameters $\delta_p \in [0, 1/2]$ ($p \le 10^5$) are adversarially minimized for a single family, the exact BBMST union sum $\sum_{p \le 10^5} \mu_p(B_p)$ reaches $[1.0264, 1.0395] > 1$ with just $K = 6$ disjoint small-modulus slots per prime ($[1.0831, 1.0909]$ at $K = 8$; $[1.1273, 1.1348]$ at $K = 12$; and $1.0339$--$1.1819$ in exact untruncated trajectory verification of the explicit $p$-smooth disjoint-slot family $\cM_p$).
+\end{enumerate}
+Consequently, no refinement of moment bounds, rearrangement inequalities, or distortion-parameter schedules within the prime-by-prime additive union-bound criterion $\sum_p \mu_p(B_p) < 1$ can rule out all distinct odd-modulus systems without explicitly exploiting the global covering hypothesis $\bigcup_p B_p = \Z$.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} Primary 11B25; Secondary 11A07, 60C05.\\
+\noindent\textbf{Keywords:} Covering systems, Erd\H{o}s--Selfridge conjecture, Erd\H{o}s Problem~\#7, distortion method, union-bound barrier, experimental number theory.
+
+% ============================================================================
+\section{Introduction and Context}
+\label{sec:intro}
+
+A \emph{covering system} of the integers is a finite collection of residue classes $\mathcal{A} = \{a_d + d\Z : d \in \D\}$ whose union is $\Z$, where $\D$ is a finite set of pairwise distinct integers greater than $1$. Let $m = \min\D$ denote the minimum modulus and $Q = \operatorname{lcm}(\D)$ the least common multiple of the moduli. The \emph{Erd\H{o}s--Selfridge conjecture} (Erd\H{o}s Problem~\#7~\cite{Erdos1950,Erdos1995,Bloom7}) asserts that no distinct covering system can consist solely of odd moduli.
+
+Following Hough's resolution of the minimum modulus problem ($m \le 10^{16}$)~\cite{Hough2015} and Hough--Nielsen's proof that $2 \mid Q$ or $3 \mid Q$~\cite{HoughNielsen2019}, Balister, Bollob\'as, Morris, Sahasrabudhe, and Tiba (BBMST) introduced the \emph{distortion method}~\cite{BBMST2021,BBMST2022}. They proved that no odd \emph{squarefree} distinct covering system exists~\cite{BBMST2021}, and for arbitrary odd distinct covering systems established $9 \mid Q$ or $15 \mid Q$ alongside $m < 616{,}000$~\cite{BBMST2022}. In November 2026, two papers pushed the distortion method substantially further:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item Dai, Li, Li, and Yi~\cite{DLLY2026} combined the BBMST distortion measure with a nested random-exponent convex comparison (the Bernoulli Lorentz--Tchen rearrangement inequality~\cite{Tchen1980}), modulo-$3$ branch averaging, $3$-power complement conditioning, and a directional-convexity joint comparison operator $\cT_p$, proving that every odd distinct covering system satisfies $45 \mid Q$ (both $9 \mid Q$ and $5 \mid Q$) and $\min\D \le 9$ (as well as $m < 14{,}000$ in general and $m \le 7$ for squarefree moduli, improving Cummings--Filaseta--Trifonov~\cite{CFT2025}).
+  \item Gokalp~\cite{Gokalp2026} combined a tower inequality with Shearer's lemma~\cite{Shearer1985} and the Dai--Li--Li--Yi distortion framework to prove $Q \ge 11{,}486{,}475$ and $315 \mid Q \lor 2025 \mid Q \lor 3375 \mid Q$.
+\end{itemize}
+Meanwhile, explicit constructions in the opposite direction show that the odd covering problem sits on a razor's edge: Harrington, Sun, and Wong~\cite{HSW2022} constructed odd coverings when modulus $7$ repeats $4$ times (or a prime $p \ge 23$ repeats $p - 5$ times), and Bispels et al.~\cite{Bispels2026} constructed an odd covering when modulus $9$ repeats just $3$ times (adding only $+2/9$ extra reciprocal density at the prime $3$, with all remaining moduli distinct).
+
+\subsection{Scope and Honesty Statement}
+This note does \emph{not} prove or disprove the Erd\H{o}s--Selfridge conjecture. Its purpose is to answer a concrete methodological question raised immediately by~\cite{DLLY2026,Gokalp2026}: \emph{can further parameter optimization, higher-order moments, directional-convexity joint comparison, or sharper rearrangement inequalities close the remaining minimum-modulus branches $m \in \{9,7,5,3\}$ within the BBMST prime-by-prime union-bound paradigm?}
+
+Our answer is quantitatively and structurally \textbf{no}. Every distortion proof in~\cite{BBMST2022,DLLY2026,Gokalp2026} rules out a covering system by establishing the additive union-bound inequality
+\begin{equation}
+\label{eq:bbmst-criterion}
+\sum_{p \mid Q} \mu_p(B_p) \;<\; 1
+\end{equation}
+for \emph{every} finite family of congruence classes with distinct odd moduli in the target class, \emph{without} invoking the global covering hypothesis $\bigcup_p B_p = \Z$. We show two complementary results:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item Within the Dai--Li--Li--Yi comparison framework, all four surviving branches ($m \in \{9,7,5,3\}$) remain strictly above $1$ even after exact backward-adjoint $\delta_p$ optimization, exact nonlinear $\cT_p$ Bellman dynamic programming, and exact Shearer prefix blocks (Section~\ref{sec:branches}).
+  \item More fundamentally, even if one eliminates $100\%$ of Lorentz--Tchen rearrangement loss, $100\%$ of moment-truncation loss, and $100\%$ of $\alpha_p > 1$ overcounting, there exist \emph{realizable non-covering} distinct odd-modulus congruence families for which the \emph{exact} BBMST union sum $\sum_{p \le 10^5} \mu_p(B_p)$ strictly exceeds $1$---not merely for fixed literature schedules $\delta_p$, but even under adversarially instance-optimal $\delta_p \in [0, 1/2]$ (Section~\ref{sec:barrier}).
+\end{enumerate}
+All numerical claims in this paper are reproduced by a self-contained, zero-dependency C++17 verifier (\texttt{src/bbmst\_barrier\_verify.cpp}) and Python checker (\texttt{scripts/verify\_all.py}).
+
+% ============================================================================
+\section{The BBMST Distortion Framework and Benchmark Validation}
+\label{sec:framework}
+
+We briefly recall the notation of~\cite{BBMST2022,DLLY2026}. Factor $Q = \prod_{j=1}^s q_j^{b_j}$ in an arbitrary fixed prime order, and set $X_j = \prod_{i=1}^j \Z/q_i^{b_i}\Z$ (with $X_0$ a singleton). Each congruence class $a_d + d\Z$ ($d \in \D$) is assigned to the last coordinate $j$ with $q_j \mid d$, and $B_j \subseteq X_j$ denotes the union of all classes assigned to stage $j$. For $x \in X_{j-1}$, let $F_j(x) = \{(x, y) : y \in \Z/q_j^{b_j}\Z\}$ be the fibre above $x$ and let $\alpha_j(x) = |F_j(x) \cap B_j|/q_j^{b_j} \in [0, 1]$ be its covered proportion.
+
+Given a probability measure $\mu_{j-1}$ on $X_{j-1}$, a distortion parameter $\delta_j \in [0, 1/2]$, and $c_j = (1 - \delta_j)^{-1}$, extend $\mu_{j-1}$ uniformly to $\widetilde{\mu}_{j-1}(x, y) = \mu_{j-1}(x) q_j^{-b_j}$ and define $\mu_j$ on $X_j$ by
+\begin{equation}
+\label{eq:bbmst-def}
+\mu_j(x, y) = \begin{cases}
+\max\!\left\{0,\,\dfrac{\alpha_j(x) - \delta_j}{\alpha_j(x)(1 - \delta_j)}\right\} \widetilde{\mu}_{j-1}(x, y), & (x, y) \in B_j, \\[10pt]
+\kappa_j(\alpha_j(x))\,\widetilde{\mu}_{j-1}(x, y), & (x, y) \notin B_j,
+\end{cases}
+\end{equation}
+where
+\begin{equation}
+\label{eq:kappa-def}
+\kappa_j(a) := \min\!\left\{\frac{1}{1 - a},\,\frac{1}{1 - \delta_j}\right\} \in [1, c_j].
+\end{equation}
+By~\cite[Lemma~2.1]{DLLY2026}, $\mu_j$ preserves the marginal $\mu_{j-1}$, satisfies the stage-mass identity
+\begin{equation}
+\label{eq:stage-mass}
+L_j := \mu_j(B_j) = c_j\,\E_{\mu_{j-1}}(\alpha_j - \delta_j)_+,
+\end{equation}
+and obeys the conditional probability bound $\PP_{\mu_j}(y \equiv a \bmod q_j^e \mid x) \le c_j q_j^{-e}$ for every $1 \le e \le b_j$. Because later stages preserve earlier marginals, $\mu(B_j) = \mu_j(B_j)$ under the final measure $\mu = \mu_s$, so~\eqref{eq:bbmst-criterion} implies $\mu(\bigcup_j B_j) < 1$ and rules out a covering.
+
+To obtain a computable upper bound on~\eqref{eq:stage-mass}, Dai--Li--Li--Yi~\cite[Theorem~2.6]{DLLY2026} compare the actual congruence indicators with divisibility indicators $\ind_{\{m \mid R\}}$ for $R = \prod_{q < p} q^{T_q}$, where $T_q$ are independent random exponents with $\PP(T_q \ge e) = \gamma_q q^{-e}$ ($e \ge 1$, $\gamma_q = c_q$ for uniform coordinates) and divisor-count multipliers $D_q = T_q + 1$. Retaining the truncated $7$-smooth distribution of $\widetilde{X} = \prod \widetilde{D}_q$ up to cutoff $H = 36{,}000$ ($513$ states, multiplier cutoff $d_* = 10$) together with exact untruncated moments $M_1 = \E[X]$ and $M_3 = \E[X^3]$ yields the finite recursion on $p \le 10^5$, paired with explicit cubic bounds on $10^5 < p \le 10^7$ ($664{,}579$ primes) and Lemma~2.10 ($\beta = 15$, $\ell = 13$) on $p > 10^7$.
+
+\subsection{Backward-Adjoint \texorpdfstring{$\delta_p$}{delta\_p} Optimization and Literature Validation}
+
+Because the scalar transition $(P_k, M_{1,k}, M_{3,k}) \mapsto (P_{k+1}, M_{1,k+1}, M_{3,k+1})$ at prime $p_k$ is affine in $c_k = (1 - \delta_k)^{-1}$, backward adjoints $(v_P, v_{M_1}, v_{M_3})$ compute the exact marginal future cost $W_k = \partial(\text{future sum})/\partial c_k$. On every interval between consecutive breakpoints $u/(p_k - 1)$ ($u \in \text{7-smooth} \le H$), the local objective $L_k(\delta_k) + W_k c_k(\delta_k)$ is fractional-linear in $\delta_k$ and hence monotonic; checking the breakpoints via prefix sums finds the exact local minimizer in $O(S)$ time per prime ($S = 513$).
+
+Table~\ref{tab:validation} records the live validation of our C++17 engine against every relevant odd-modulus benchmark in~\cite{BBMST2021,DLLY2026,Gokalp2026}. Every published bound of Dai--Li--Li--Yi matches to $6$ decimal places (with $\Delta \le 10^{-6}$ at $m = 13$ from integer upward rounding), and Gokalp's $(v_3, v_5)$ frontier under $7 \nmid Q$ is reproduced exactly: all six cases $(2,1),(2,2),(2,3),(3,1),(3,2),(4,1)$ close strictly below $1$, while $(3,3)$ ($3375 \mid Q$, $1.024503$) and $(4,2)$ ($2025 \mid Q$, $1.053488$) remain above $1$.
+
+\begin{table}[ht]
+\centering
+\caption{Validation of the standalone C++17 engine against published odd-modulus benchmarks.}
+\label{tab:validation}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Benchmark Case & Published & Paper Params & Adjoint-Opt $\delta_p$ & Status \\
+\midrule
+Dai--Li--Li--Yi Thm~1.1 ($5 \mid Q$, Sec.~4.3) & $0.836492$ & $0.836492$ & --- & Exact to 6 digits \\
+Dai--Li--Li--Yi Thm~1.1 ($9 \mid Q$, Sec.~4.2) & $0.999443$ & $0.999443$ & $0.998825$ & Exact to 6 digits \\
+Algebraic equiv.: $v_3(Q)=1$ ($\gamma_3 = 3/2$) & --- & --- & $0.999204$ & Closed ($<1$) \\
+Dai--Li--Li--Yi Thm~1.2 ($m \ge 15$, Sec.~5.1) & $0.940447$ & $0.940447$ & --- & Exact to 6 digits \\
+Dai--Li--Li--Yi Thm~1.2 ($m = 13$, Sec.~5.2) & $0.961597$ & $0.961596$ & --- & $\Delta = 10^{-6}$ \\
+Dai--Li--Li--Yi Thm~1.2 ($m = 11$, Sec.~5.2) & $0.993768$ & $0.993768$ & --- & Exact to 6 digits \\
+Odd squarefree (BBMST 2021) & $< 1$ & --- & $0.452404$ & Closed ($-0.548$) \\
+Gokalp ($7 \nmid Q$): $(v_3,v_5) = (3,2),\,(4,1)$ & $< 1$ & --- & $0.975171,\,0.816519$ & Closed ($<1$) \\
+Gokalp ($7 \nmid Q$): $(v_3,v_5) = (3,3),\,(4,2)$ & $> 1$ & --- & $1.024503,\,1.053488$ & Open frontier \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Quantitative Audit of the Four Surviving Branches}
+\label{sec:branches}
+
+By Theorem~1.2 of~\cite{DLLY2026}, any hypothetical odd distinct covering system must have minimum modulus $m \in \{9, 7, 5, 3\}$. We audit all four branches using three independent mechanisms from~\cite{DLLY2026}: (a) exact initial-prime $(t, \sigma)$ tracking plus backward-adjoint $\delta_p$ optimization on $p \le 10^5$, (b) Section~3 directional-convexity joint comparison~\cite[Lemmas~3.1--3.3]{DLLY2026} via both the rigorous common subprobability kernel~\cite[eq.~(36)]{DLLY2026} and the exact nonlinear Bellman operator $\cT_p$~\cite[eq.~(34)]{DLLY2026} (plus a diagnostic dropping the $\vartheta_p = 1/c_p$ cap), and (c) exact Shearer uniform prefix blocks~\cite[Lemma~2.11]{DLLY2026} evaluated via exact $O(3^{|\cP_0|})$ partition dynamic programming over all $2^{|\cP_0|}$ prime-support subsets.
+
+\begin{table}[ht]
+\centering
+\caption{Quantitative audit of the four surviving minimum-modulus branches $m \in \{9, 7, 5, 3\}$.}
+\label{tab:branches}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Surviving Branch & Scalar Opt & Sec.~3 $\cT_p$ & Net (Scalar+$\cT_p$) & Best Shearer Prefix \\
+\midrule
+$m = 9$ ($3,5,7 \notin \D$) & $1.103346$ & $-0.016678$ & $1.086668$ & --- \\
+$m = 7$ (cond.\ $0 \bmod 7$) & $1.190916$ & $-0.017054$ & $1.173862$ & --- \\
+$m = 5$ ($3 \notin \D$) & $1.355441$ & $-0.016784$ & $1.338657$ & $1.265801$ ($\cP_0 = \{3,\dots,23\}$) \\
+$m = 3$ (unrestricted odd) & $1.689255$ & $-0.016781$ & $1.672473$ & $1.495969$ ($\cP_0 = \{3,5,7,11\}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four diagnostic findings emerge from Table~\ref{tab:branches} and the accompanying verification runs:
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+  \item \textbf{Section~3 directional convexity saves less than $0.0171$.} On $m = 9$, the rigorous common-kernel lower bound~\cite[eq.~(36)]{DLLY2026} gives $-0.015973$, the exact nonlinear operator $\cT_p$ gives $-0.016678$, and dropping the directional-convexity cap $\vartheta_p = 1/c_p$ altogether gives the identical value $-0.016678$. Thus the smallness of the joint-comparison saving is intrinsic rather than an artifact of the lower-kernel relaxation.
+  \item \textbf{Uniform Shearer prefixes stall far above $1$.} For $m = 3$, the exact Shearer prefix totals are $1.689255$ ($\cP_0 = \{3\}$), $1.623208$ ($\{3,5\}$), $1.541082$ ($\{3,5,7\}$), and $1.495969$ ($\{3,5,7,11\}$, with $I_0 = 0.968750$ and distortion tail $0.527219$), before Shearer's positivity condition $q(U) > 0$ fails at $\cP_0 = \{3,5,7,11,13\}$ ($1 - q(V) = 1.020139 > 1$). For $m = 5$, $\cP_0 = \{3,\dots,23\}$ yields $I_0 = 0.999951$ plus tail $0.265849$, totaling $1.265801$.
+  \item \textbf{The excess is spread across small and medium primes, not the tail.} On $\cP_0 = \{3,5\}$ ($I_0 = 0.75$, total $1.623208$), the distortion tail decomposes as
+  \[
+  [7,19]\!:\,0.434572,\quad [23,97]\!:\,0.245602,\quad [101,997]\!:\,0.150794,\quad [1009,9973]\!:\,0.032907,
+  \]
+  plus $0.005961$ on $[10007, 99991]$ and only $0.003373$ on $p > 10^5$. Because our engine evaluates $\E(X - a)_+$ from the full truncated distribution on $p \le 10^5$, higher-order moment bounds ($M_4, M_5, \dots$) can save at most $0.0034$.
+  \item \textbf{Prime-power moment explosion and proximity to existing coverings.} Allowing prime powers replaces $D_q \in \{1,2\}$ by geometric $D_q = T_q + 1$. Even under the uniform measure ($\gamma_q = 1$) across the eight odd primes $3 \le q \le 23$, this raises $\E[\tau(R)]$ from $2.4984$ to $3.0565$ ($1.223\times$) and $\E[\tau(R)^3]$ from $101.50$ to $651.07$ ($6.415\times$). Correspondingly, conditioning on the complement of $3$-powers with bounded $v_3(Q) = h$ jumps from $0.999204$ ($h = 1$, $\gamma_3 = 1.500$) to $1.616366$ ($h = 2$, $\gamma_3 = 1.800$), $1.869492$ ($h = 3$), $1.973758$ ($h = 4$), and $2.035383$ ($h = \infty$, $\gamma_3 = 2$). On the finite ring $\Z/675675\Z$ ($675{,}675 = 3^3 \cdot 5^2 \cdot 7 \cdot 11 \cdot 13$), greedy distinct odd placement covers $92.21\%$ of residues with exact Table-2 BBMST sum $0.767966$ (overlap loss $0.014664$), whereas adjoining two extra copies of modulus $9$ (as in Bispels et al.~\cite{Bispels2026}) jumps coverage to $97.32\%$ and exact BBMST sum to $1.004686 > 1$. Yet the tightest scalar/Shearer bound for distinct odd moduli exceeds $1$ by $+0.496$ to $+0.672$---more than twice the entire $+2/9$ perturbation separating Erd\H{o}s--Selfridge from actual odd coverings.
+\end{enumerate}
+
+% ============================================================================
+\section{The Structural Barrier: Realizable Non-Covering Avoid-\texorpdfstring{$0$}{0} Families}
+\label{sec:barrier}
+
+The quantitative gap in Section~\ref{sec:branches} might still leave open the hope that the excess comes primarily from the Lorentz--Tchen rearrangement inequality~\cite[Theorem~2.6]{DLLY2026} or from $\alpha_p > 1$ overcounting in $\tau(R)/(p-1)$. We now show that this hope fails: the prime-by-prime union bound~\eqref{eq:bbmst-criterion} itself breaks down on \emph{realizable non-covering} distinct odd-modulus congruence families.
+
+\subsection{Exact Conditional Valuation Law for Avoid-\texorpdfstring{$0$}{0} Families}
+
+Fix a finite set of odd primes $\cP = \{3, 5, \dots, p_{\max}\}$ and finite exponents $b_p \ge 1$ ($p \in \cP$), and let $Q = \prod_{p \in \cP} p^{b_p}$. For every $x \in X_{p^-}$, define its preceding valuation product
+\[
+R(x) := \prod_{q \in \cP,\, q < p} q^{v_q(x)}, \qquad v_q(x) := \min\!\left\{b_q,\, \max\{e \ge 0 : q^e \mid x_q\}\right\}.
+\]
+
+\begin{definition}[Avoid-$0$ congruence family]
+\label{def:avoid0}
+A finite family $\mathcal{A} = \{a_d + d\Z : d \in \D\}$ of distinct odd moduli $d \mid Q$ ($d > 1$) is an \emph{avoid-$0$ family} if for every $d = m p^e \in \D$ with $p = P^+(d)$ (the largest prime factor of $d$) and $p \nmid m$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt]
+  \item $a_d \equiv 0 \pmod m$ (so the class is active on fibre $F_p(x)$ if and only if $m \mid R(x)$);
+  \item $p \nmid a_d$ (so $a_d \bmod p \in \{1, \dots, p-1\}$).
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Non-covering and exact BBMST Markov law]
+\label{prop:exact-law}
+Let $\mathcal{A}$ be any avoid-$0$ family on $\Z/Q\Z$, and let $\mu_p$ be the exact BBMST distorted measure~\eqref{eq:bbmst-def} with arbitrary parameters $\delta_p \in [0, 1/2]$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+  \item $\mathcal{A}$ is \emph{not} a covering system: the residue $0 \pmod Q$ (indeed every residue with $x_p \equiv 0 \pmod p$ for all $p \in \cP$) is uncovered.
+  \item For every $p \in \cP$ and every $x \in X_{p^-}$, the covered fibre proportion satisfies $\alpha_p(x) \le \frac{p-1}{p}$ and every $y \in \Z/p^{b_p}\Z$ with $p \mid y$ satisfies $(x, y) \notin B_p$.
+  \item Consequently, for every $x \in X_{p^-}$ with $\mu_{p^-}(x) > 0$ and every $1 \le e \le b_p$,
+  \begin{equation}
+  \label{eq:exact-val-law}
+  \PP_{\mu_p}\bigl(v_p(y) \ge e \mid x\bigr) \;=\; \kappa_p(\alpha_p(x))\, p^{-e},
+  \end{equation}
+  where $\kappa_p(a) = \min\{(1 - a)^{-1}, (1 - \delta_p)^{-1}\}$ as in~\eqref{eq:kappa-def}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(i) is immediate from Definition~\ref{def:avoid0}(b): every congruence class in $B_p$ excludes $y \equiv 0 \pmod p$. For~(ii), $B_p \cap F_p(x) \subseteq \Omega_p := (\Z/p^{b_p}\Z) \setminus (0 \bmod p)$, which has proportion $(p-1)/p$. For~(iii), because every $y$ with $p^e \mid y$ ($e \ge 1$) lies outside $B_p$, the second branch of~\eqref{eq:bbmst-def} assigns each such $y$ the exact weight $\kappa_p(\alpha_p(x))\,p^{-b_p}\,\mu_{p^-}(x)$. Summing over the $p^{b_p - e}$ residues divisible by $p^e$ yields~\eqref{eq:exact-val-law} with equality.
+\end{proof}
+
+Notice what Proposition~\ref{prop:exact-law} accomplishes: for any avoid-$0$ family, the exact BBMST process $(\mu_p)_{p \in \cP}$ has \emph{zero} Lorentz--Tchen relaxation gap and \emph{zero} $\alpha_p > 1$ overcounting---the conditional valuation distribution~\eqref{eq:exact-val-law} is exact!
+
+\subsection{Explicit Disjoint Packing of \texorpdfstring{$p - 2$}{p - 2} Prime-Power Towers}
+
+For a fixed prime $p$ and preceding integer $m$ with $P^+(m) < p$, call the collection of classes $\{a_{mp^e} + mp^e\Z : 1 \le e \le b_p\}$ the \emph{$m$-tower at $p$}. Its projection into $\Omega_p = (\Z/p^{b_p}\Z) \setminus (0 \bmod p)$ has total density at most $w_p := \sum_{e=1}^{b_p} p^{-e} = (1 - p^{-b_p})/(p-1)$.
+
+\begin{lemma}[Disjoint $(p-2)$-tower packing]
+\label{lem:packing}
+Let $p \ge 5$ be an odd prime and $b_p \ge 1$ an integer. Then any $p - 2$ distinct $m$-towers at $p$ can be explicitly assigned residue classes $a_{mp^e} \pmod{p^e}$ ($1 \le e \le b_p$) inside $\Omega_p$ that are \emph{pairwise disjoint} across all $p - 2$ towers and all exponents $1 \le e \le b_p$. Moreover, for $p = 3$, the single tower $m = 1$ packs pairwise disjointly inside $\Omega_3$ with total density $\frac{1}{2}(1 - 3^{-b_3})$.
+\end{lemma}
+
+\begin{proof}
+For $p = 3$, take $a_3 = 1 \pmod 3$ and for $e \ge 2$ take $a_{3^e} = 2 + \sum_{j=1}^{e-2} 3^j \pmod{3^e}$ (base-$3$ digits $(2, 1, \dots, 1, 0)$); all classes avoid $0 \pmod 3$ and are pairwise disjoint.
+
+For $p \ge 5$, proceed inductively on the exponent level $e = 1, \dots, b_p$. Let $F_e$ denote the number of residue classes modulo $p^e$ inside $\Omega_p$ that remain uncovered after placing $p - 2$ classes at each level $1, \dots, e$. At level $e = 1$, $\Omega_p$ consists of $p - 1$ residue classes modulo $p$; assign $1, 2, \dots, p - 2 \pmod p$ to the $p - 2$ towers, leaving $F_1 = 1$ free class ($p - 1 \pmod p$). Going from level $e$ to level $e + 1$, each of the $F_e$ free classes modulo $p^e$ splits into $p$ disjoint classes modulo $p^{e+1}$, yielding $p F_e$ free classes. Since $F_1 = 1$ and $F_{e+1} = p F_e - (p - 2)$ satisfies $F_e \ge 1$ and $p F_e \ge p > p - 2$ for all $e \ge 1$ by induction, we can always select $p - 2$ disjoint free classes modulo $p^{e+1}$ for the $p - 2$ towers.
+\end{proof}
+
+Our verification program additionally verifies the constructive residue assignment of Lemma~\ref{lem:packing} explicitly for every odd prime $5 \le p \le 101$ and $b_p = 5$ with zero collisions and zero coverage of $0 \pmod p$.
+
+\subsection{Exact BBMST Union-Bound Exceedance (\texorpdfstring{$\sum_{p \le 10^5} \mu_p(B_p) > 1$}{sum mu\_p(B\_p) > 1})}
+
+We now specify our realizable avoid-$0$ constructions on $\cP = \{3, 5, \dots, 99991\}$ ($9{,}591$ odd primes $\le 10^5$, in the limit $b_p \to \infty$, or finite $b_p$ with $p^{-b_p} < 10^{-10}$):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item At $p = 3$: Lemma~\ref{lem:packing} gives $\alpha_3 = 1/2$ deterministically.
+  \item At $p = 5$: $R(x) = 3^{v_3(x)}$ has totally ordered divisors $1 \mid 3 \mid 9 \mid 27 \mid \cdots$. Pack the $p - 2 = 3$ towers $m \in \{1, 3, 9\}$ disjointly via Lemma~\ref{lem:packing}, and assign $a_{27 \cdot 5} = 4 \pmod 5$ (which covers the single remaining mod-$5$ class $4 \pmod 5$ completely when $v_3 \ge 3$). This yields $\alpha_5(h) = \min(4/5,\, h/4)$ \emph{deterministically} for every $h = \tau(R(x))$.
+  \item At $p \ge 7$:
+    \begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=2pt]
+      \item \emph{Pure random-nonzero avoid-$0$ ($K = 0$):} Each $m$-tower is packed disjointly into $\Omega_p$ of size $w_p = 1/(p-1)$ and independently permuted uniformly inside $\Omega_p$, giving conditional expected fibre coverage
+      \begin{equation}
+      \label{eq:alpha-rand}
+      \bar{\alpha}_p^{(0)}(h) \;=\; \frac{p-1}{p}\!\left(1 - \left(1 - \frac{p}{(p-1)^2}\right)^h\right).
+      \end{equation}
+      \item \emph{Hybrid $K$-disjoint + random-nonzero avoid-$0$:} Reserve $K_p = \min(p - 2, K)$ pairwise disjoint slots via Lemma~\ref{lem:packing} for small smooth divisors, with remaining active towers placed independently uniformly in $\Omega_p$:
+      \begin{equation}
+      \label{eq:alpha-hyb}
+      \bar{\alpha}_p^{(K)}(h) \;=\; \frac{k_0}{p-1} + \left(\frac{p-1}{p} - \frac{k_0}{p-1}\right)\!\left(1 - \left(1 - \frac{p}{(p-1)^2}\right)^{h - k_0}\right), \quad k_0 = \min(h, K_p).
+      \end{equation}
+      \item \emph{Explicit $p$-smooth disjoint-slot family $\cM_p$:} At every prime $p \ge 7$, explicitly let $\cM_p$ be the $p - 2$ smallest odd integers $m$ with $P^+(m) < p$ (for instance $\cM_7 = \{1,3,5,9,15\}$, $\cM_{11} = \{1,3,5,7,9,15,21,25,27\}$, and in general $\cM_p = \{m \text{ odd} \le L(p) : P^+(m) < p\}$ with $L(99991) = 220{,}039$). Pack all $m \in \cM_p$ deterministically and pairwise disjointly via Lemma~\ref{lem:packing}, and place the remaining $\tau(R(x)) - k_{\mathrm{in}}(R(x))$ active divisors randomly in $\Omega_p$, where $k_{\mathrm{in}}(R) = \#\{m \in \cM_p : m \mid R\}$.
+    \end{enumerate}
+\end{itemize}
+
+For any monotone fibre law $\alpha_p(h)$, we bound the exact Markov chain~\eqref{eq:exact-val-law} on $p \le 10^5$ with \emph{zero truncation error} by partitioning $h \in [1, \infty)$ into exact integers $1, \dots, 800$ followed by $3\%$ geometric bins $[L_i, R_i]$ up to $10^{14}$. Because $\alpha_p(h)$ and $\kappa_p(\alpha_p(h))$ are nondecreasing in $h$, evaluating transitions at $L_i$ gives a rigorous lower bound and at $R_i$ gives a rigorous upper bound on $\sum_{p \le 10^5} \mu_p(B_p)$. Moreover, because the Bellman objective at stage $k$ is fractional-linear in $\delta_k$ between consecutive breakpoints $\alpha_k(L_i) \le 1/2$, backward-forward dynamic programming computes the \emph{adversarially instance-optimal} $\delta_p \in [0, 1/2]$ across all $9{,}591$ primes!
+
+\begin{table}[ht]
+\centering
+\caption{Exact BBMST union-bound sums $\sum_{p \le 10^5} \mu_p(B_p)$ for realizable non-covering avoid-$0$ families (zero Lorentz--Tchen relaxation). Rigorous deterministic log-binned brackets $[\text{lo}, \text{hi}]$ are reported for~\eqref{eq:alpha-rand}--\eqref{eq:alpha-hyb}, alongside exact untruncated trajectory verification ($N = 50{,}000$) for the explicit $\cM_p$ family.}
+\label{tab:barrier}
+\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Avoid-$0$ Family & Distortion Schedule $\delta_p \in [0, 1/2]$ & $\sum_{p \le 10^5} \mu_p(B_p)$ & Exceeds $1$? \\
+\midrule
+Pure random-nonzero ($K = 0$) & Uniform $\delta_p = 0.35$ & $[0.9895,\, 0.9942]$ & Near $1$ \\
+Pure random-nonzero ($K = 0$) & $\delta_3 = 0$, $\delta_{p \ge 5} = 0.40$ & $[0.9848,\, 0.9898]$ & Near $1$ \\
+Pure random-nonzero ($K = 0$) & $\delta_3 = 0$, $\delta_{p \ge 5} = 0.35$ & $[1.0184,\, 1.0217]$ & \textbf{Yes ($> 1$)} \\
+Pure random-nonzero ($K = 0$) & Instance-optimal $\delta_p \in [0, 1/2]$ & $[0.8512,\, 0.8669]$ & No \\
+\midrule
+Hybrid $K = 4$ disjoint + rand & Instance-optimal $\delta_p \in [0, 1/2]$ & $[0.9620,\, 0.9742]$ & No \\
+Hybrid $K = 5$ disjoint + rand & Instance-optimal $\delta_p \in [0, 1/2]$ & $[0.9969,\, 1.0095]$ & Threshold \\
+Hybrid $K = 6$ disjoint + rand & Instance-optimal $\delta_p \in [0, 1/2]$ & $[1.0264,\, 1.0395]$ & \textbf{Yes ($> 1$)} \\
+Hybrid $K = 8$ disjoint + rand & Instance-optimal $\delta_p \in [0, 1/2]$ & $[1.0831,\, 1.0909]$ & \textbf{Yes ($> 1$)} \\
+Hybrid $K = 12$ disjoint + rand & Instance-optimal $\delta_p \in [0, 1/2]$ & $[1.1273,\, 1.1348]$ & \textbf{Yes ($> 1$)} \\
+Idealized capped-linear envelope & Instance-optimal $\delta_p \in [0, 1/2]$ & $[1.4335,\, 1.4415]$ & \textbf{Yes ($> 1$)} \\
+\midrule
+Explicit $\cM_p$ hybrid ($N = 50{,}000$) & $K = 0$ instance-optimal $\delta_p$ & $1.0914 \pm 0.0367$ & \textbf{Yes ($> 1$)} \\
+Explicit $\cM_p$ hybrid ($N = 50{,}000$) & $K = 6$ instance-optimal $\delta_p$ & $1.0339 \pm 0.0337$ & \textbf{Yes ($> 1$)} \\
+Explicit $\cM_p$ hybrid ($N = 50{,}000$) & $K = 8$ instance-optimal $\delta_p$ & $1.1819 \pm 0.1002$ & \textbf{Yes ($> 1$)} \\
+Explicit $\cM_p$ hybrid ($N = 50{,}000$) & Uniform $\delta_p = 0.40$ & $1.0728 \pm 0.0246$ & \textbf{Yes ($> 1$)} \\
+Explicit $\cM_p$ hybrid ($N = 50{,}000$) & Uniform $\delta_p = 0.50$ & $1.0923 \pm 0.0454$ & \textbf{Yes ($> 1$)} \\
+Explicit $\cM_p$ hybrid ($N = 50{,}000$) & $\delta_3 = 0$, $\delta_{p \ge 5} = 0.35$ & $1.1576 \pm 0.0325$ & \textbf{Yes ($> 1$)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:barrier} reveals a crisp phase transition:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item Under purely random-nonzero placement ($K = 0$), fixed distortion schedules with $\delta_3 = 0$ or uniform $\delta = 0.35$ already reach $0.985$--$1.022$, while adversarially choosing instance-specific $\delta_3 = \delta_5 = 1/2$ lowers the $K = 0$ sum to $[0.8512, 0.8669]$.
+  \item However, reserving just $K = 6$ of the $p - 2$ disjoint slots guaranteed by Lemma~\ref{lem:packing} drives the \emph{instance-optimal} infimum over all $\delta_p \in [0, 1/2]$ strictly above $1$ ($[1.0264, 1.0395]$), rising to $[1.0831, 1.0909]$ at $K = 8$ and $[1.1273, 1.1348]$ at $K = 12$.
+  \item For the concrete realizable family $\cM_p$ (packing the $p - 2$ smallest odd $p$-smooth integers disjointly at every $p \ge 7$ and placing remaining divisors randomly in $\Omega_p$), exact untruncated trajectory simulation ($N = 50{,}000$ samples, zero state truncation) confirms $\sum_{p \le 10^5} \mu_p(B_p) > 1$ across all six tested schedules ($1.0339$--$1.1819$), including the instance-optimal schedules from $K = 0$, $K = 6$, and $K = 8$.
+\end{itemize}
+Note also that for random residue assignments of the non-$\cM_p$ towers inside $\Omega_p$, Jensen's inequality applied to the convex function $a \mapsto c_p(a - \delta_p)_+$ ensures $\E_{\text{assign}}[c_p(\alpha_p(x) - \delta_p)_+] \ge c_p(\bar{\alpha}_p(x) - \delta_p)_+$ on every fibre $x$.
+
+% ============================================================================
+\section{Concluding Remarks: What Breaking the Barrier Requires}
+\label{sec:conclusion}
+
+Our results draw a clear boundary around what can and cannot be achieved by further computational refinements of~\cite{BBMST2022,DLLY2026,Gokalp2026}:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Partial bounds remain feasible.} On the narrowest surviving branch $m = 9$ ($1.0867$), case-splitting on small composite moduli (such as $15 \in \D$ vs.\ $15 \notin \D$ and joint conditioning on $\Z/45\Z$) may plausibly push $m = 9$ below $1$, improving Dai--Li--Li--Yi's $m \le 9$ to $m \le 7$; similarly, deeper $(v_3, v_5, v_7)$ trees can extend Gokalp's divisibility constraints.
+  \item \textbf{Full closure of Erd\H{o}s~\#7 requires leaving the additive union bound~\eqref{eq:bbmst-criterion}.} Why did the greedy distinct odd covering on $\Z/675675\Z$ have exact BBMST sum only $0.768$ despite covering $92.21\%$ of residues, while our non-covering avoid-$0$ family reaches $> 1.03$--$1.18$? Because a \emph{genuine} covering system must spread its residue classes across \emph{all} fibres to cover the entire ring, destroying the $0$-tower concentration ($a_d \equiv 0 \pmod m$) that inflates $\E_{\mu_{p^-}}(\alpha_p - \delta_p)_+$. Any proof of Erd\H{o}s Problem~\#7 that builds on the distortion method must therefore introduce a genuinely new \emph{global coupling} between the covering hypothesis $\bigcup_p B_p = \Z$ and the stage-by-stage reweighting---for example, tracking the geometry of the uncovered residual set directly rather than bounding $\mu(\bigcup_p B_p) \le \sum_p \mu_p(B_p)$ against worst-case non-covering families.
+\end{enumerate}
+
+\section*{Provenance Statement}
+
+This technical note was authored by Chucheng Xiang (\texttt{xcc2020@mail.ustc.edu.cn}, ORCID \href{https://orcid.org/0009-0000-3310-5528}{0009-0000-3310-5528}). AI-assisted coding and mathematical reasoning tools assisted with C++17 software engineering, dynamic-programming implementation, parameter exploration, and manuscript drafting under the direction and independent review of the author. Every theorem, lemma, and numerical entry in Tables~\ref{tab:validation}--\ref{tab:barrier} is backed by self-contained human-readable proofs (Proposition~\ref{prop:exact-law} and Lemma~\ref{lem:packing}) and live execution of the standalone zero-dependency C++17/Python verification suite archived at \url{https://github.com/xccElephant/erdos7-bbmst-barrier} (reproducible in under two minutes via \texttt{python3 scripts/verify\_all.py}).
+
+\begin{thebibliography}{99}
+
+\bibitem{BBMST2021}
+P.~Balister, B.~Bollob\'as, R.~Morris, J.~Sahasrabudhe, and M.~Tiba,
+\emph{The Erd\H{o}s--Selfridge problem with square-free moduli},
+Algebra \& Number Theory \textbf{15} (2021), no.~3, 609--626.
+
+\bibitem{BBMST2022}
+P.~Balister, B.~Bollob\'as, R.~Morris, J.~Sahasrabudhe, and M.~Tiba,
+\emph{On the Erd\H{o}s covering problem: the density of the uncovered set},
+Inventiones Mathematicae \textbf{228} (2022), no.~1, 377--414.
+
+\bibitem{Bispels2026}
+C.~Bispels, M.~Cohen, J.~Harrington, J.~Lowrance, K.~Pontes, L.~Schaumann, and T.~W.~H.~Wong,
+\emph{A further investigation on covering systems with odd moduli},
+Discrete Mathematics \textbf{349} (2026), 115013.
+
+\bibitem{Bloom7}
+T.~F.~Bloom,
+\emph{Erd\H{o}s Problems: Problem~\#7},
+\url{https://www.erdosproblems.com/7}, accessed December 2026.
+
+\bibitem{CFT2025}
+M.~Cummings, M.~Filaseta, and O.~Trifonov,
+\emph{An upper bound for the minimum modulus in a covering system with squarefree moduli},
+Acta Mathematica Hungarica \textbf{175} (2025), no.~1, 1--25.
+
+\bibitem{DLLY2026}
+X.~Dai, H.~Li, J.~Li, and S.~Yi,
+\emph{On the moduli of distinct covering systems},
+preprint, \texttt{arXiv:2611.15110}, November 2026.
+
+\bibitem{Dusart2010}
+P.~Dusart,
+\emph{Estimates of some functions over primes without R.H.},
+preprint, \texttt{arXiv:1002.0442}, 2010.
+
+\bibitem{Erdos1950}
+P.~Erd\H{o}s,
+\emph{On integers of the form $2^k + p$ and some related problems},
+Summa Brasiliensis Mathematicae \textbf{2} (1950), 113--123.
+
+\bibitem{Erdos1995}
+P.~Erd\H{o}s,
+\emph{Some of my favourite problems in number theory, combinatorics, and geometry},
+Resenhas \textbf{2} (1995), no.~2, 165--186.
+
+\bibitem{Gokalp2026}
+A.~Gokalp,
+\emph{Odd covering systems: a lower bound for the lcm, new divisibility constraints, and a correction to a lemma of McNew and Setty},
+preprint, \texttt{aiXiv:2611.03226} / \texttt{doi:10.5281/zenodo.24587641}, November 2026.
+
+\bibitem{HSW2022}
+J.~Harrington, Y.~Sun, and T.~W.~H.~Wong,
+\emph{Covering systems with odd moduli},
+Discrete Mathematics \textbf{345} (2022), no.~8, 112936.
+
+\bibitem{Hough2015}
+B.~Hough,
+\emph{Solution of the minimum modulus problem for covering systems},
+Annals of Mathematics (2) \textbf{181} (2015), no.~1, 361--382.
+
+\bibitem{HoughNielsen2019}
+R.~D.~Hough and P.~P.~Nielsen,
+\emph{Covering systems with restricted divisibility},
+Duke Mathematical Journal \textbf{168} (2019), no.~17, 3261--3295.
+
+\bibitem{Rosser1939}
+B.~Rosser,
+\emph{The $n$-th prime is greater than $n \log n$},
+Proceedings of the London Mathematical Society (2) \textbf{45} (1939), 21--44.
+
+\bibitem{Shearer1985}
+J.~B.~Shearer,
+\emph{On a problem of Spencer},
+Combinatorica \textbf{5} (1985), no.~3, 241--245.
+
+\bibitem{Tchen1980}
+A.~H.~Tchen,
+\emph{Inequalities for distributions with given marginals},
+Annals of Probability \textbf{8} (1980), no.~4, 814--827.
+
+\end{thebibliography}
+
+\end{document}

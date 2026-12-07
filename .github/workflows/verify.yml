@@ -1,0 +1,24 @@
+name: Verify Erdős #7 BBMST Barrier Suite
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify g++ availability
+        run: g++ --version
+
+      - name: Compile, execute live C++17 suite, and run all assertions
+        run: PYTHONDONTWRITEBYTECODE=1 python3 scripts/verify_all.py

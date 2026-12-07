@@ -1,0 +1,8 @@
+build_bbmst_barrier_verify
+*.o
+*.aux
+*.log
+*.out
+*.toc
+__pycache__/
+*.pyc
