@@ -6,6 +6,11 @@ version: 1.0.0
 date-released: "2026-12-07"
 license: MIT
 repository-code: "https://github.com/xccElephant/erdos7-bbmst-barrier"
+url: "https://aixiv.online/abs/2612.02565"
+identifiers:
+  - type: url
+    value: "https://aixiv.online/abs/2612.02565"
+    description: "aiXiv preprint (aiXiv:2612.02565)"
 authors:
   - family-names: Xiang
     given-names: Chucheng

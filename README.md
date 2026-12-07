@@ -1,8 +1,8 @@
 # A Structural Barrier in the Prime-by-Prime BBMST Union-Bound Framework for the Erdős–Selfridge Odd Covering Conjecture (Erdős Problem #7)
 
 **Author:** Chucheng Xiang (`xcc2020@mail.ustc.edu.cn`, ORCID [`0009-0000-3310-5528`](https://orcid.org/0009-0000-3310-5528))  
-**Preprint:** [`paper/paper.pdf`](paper/paper.pdf) ([LaTeX source](paper/paper.tex))  
-**Repository:** <https://github.com/xccElephant/erdos7-bbmst-barrier>
+**Preprint:** [`aiXiv:2612.02565`](https://aixiv.online/abs/2612.02565) · [`paper/paper.pdf`](paper/paper.pdf) ([LaTeX source](paper/paper.tex))  
+**Repository:** <https://github.com/xccElephant/erdos7-bbmst-barrier> *(Release [`v1.0.0`](https://github.com/xccElephant/erdos7-bbmst-barrier/releases/tag/v1.0.0))*
 
 > **Scope note:** This repository presents a **negative methodological barrier** for the prime-by-prime additive BBMST distortion union-bound framework ($\sum_p \mu_p(B_p) < 1$). It does **not** prove or disprove the Erdős–Selfridge conjecture (Erdős Problem #7).
 
