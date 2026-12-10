@@ -18,6 +18,9 @@ identifiers:
   - type: url
     value: "https://aixiv.online/abs/2612.02565"
     description: "aiXiv preprint (aiXiv:2612.02565)"
+  - type: url
+    value: "https://hexagonmath.org/2612.01061"
+    description: "Hexagon preprint (hexagon:2612.01061v1, pending moderator approval)"
 authors:
   - family-names: Xiang
     given-names: Chucheng
